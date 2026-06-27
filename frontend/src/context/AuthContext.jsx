@@ -1,0 +1,42 @@
+import { createContext, useState, useEffect } from 'react';
+import axios from 'axios';
+
+export const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const userInfo = localStorage.getItem('userInfo');
+    if (userInfo) {
+      const parsedData = JSON.parse(userInfo);
+      // Backend returns { user, token }. We want the user object.
+      setUser(parsedData.user || parsedData); 
+    }
+    setLoading(false);
+  }, []);
+
+  const login = async (email, password) => {
+    const { data } = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+    localStorage.setItem('userInfo', JSON.stringify(data));
+    setUser(data.user);
+  };
+
+  const register = async (name, email, password) => {
+    const { data } = await axios.post('http://localhost:5000/api/auth/register', { name, email, password });
+    localStorage.setItem('userInfo', JSON.stringify(data));
+    setUser(data.user);
+  };
+
+  const logout = () => {
+    localStorage.removeItem('userInfo');
+    setUser(null);
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+        {children}
+    </AuthContext.Provider>
+  );
+};
