@@ -16,7 +16,7 @@ const Explore = () => {
   const fetchItineraries = async () => {
     try {
       setLoading(true);
-      let query = 'http://localhost:5000/api/itineraries?';
+      let query = `${import.meta.env.VITE_API_URL}/itineraries?`;
       if (search) query += `location=${search}&`;
       if (category) query += `category=${category}&`;
       
@@ -34,7 +34,7 @@ const Explore = () => {
       const userInfo = JSON.parse(localStorage.getItem('userInfo'));
       if(!userInfo) return alert("Please login first to save trips!");
       
-      const { data } = await axios.post(`http://localhost:5000/api/itineraries/${id}/save`, {}, {
+      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/itineraries/${id}/save`, {}, {
         headers: { Authorization: `Bearer ${userInfo.token}` }
       });
       alert(data.message);

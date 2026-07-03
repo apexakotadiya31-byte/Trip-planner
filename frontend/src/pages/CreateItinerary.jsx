@@ -117,7 +117,7 @@ const CreateItinerary = () => {
         days: days
       };
 
-      await axios.post('http://localhost:5000/api/itineraries', submissionPayload, config);
+      await axios.post(`${import.meta.env.VITE_API_URL}/itineraries`, submissionPayload, config);
       
       // Route over to your overview explorer upon successful persistence
       navigate('/explore');

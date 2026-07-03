@@ -31,8 +31,8 @@ const MyTrips = () => {
 
       // Concurrent fetch hitting your exact router endpoint paths
       const [createdRes, savedRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/itineraries/user/my-trips', config),
-        axios.get('http://localhost:5000/api/itineraries/user/saved-trips', config)
+        axios.get(`${import.meta.env.VITE_API_URL}/itineraries/user/my-trips`, config),
+        axios.get(`${import.meta.env.VITE_API_URL}/itineraries/user/saved-trips`, config)
       ]);
 
       setCreatedTrips(createdRes.data || []);
@@ -55,7 +55,7 @@ const MyTrips = () => {
         const parsedData = JSON.parse(localStorage.getItem('userInfo'));
         const token = parsedData?.token;
 
-        await axios.delete(`http://localhost:5000/api/itineraries/${id}`, {
+        await axios.delete(`${import.meta.env.VITE_API_URL}/itineraries/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         

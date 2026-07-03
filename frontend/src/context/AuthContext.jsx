@@ -18,13 +18,13 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-    const { data } = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+    const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login`, { email, password });
     localStorage.setItem('userInfo', JSON.stringify(data));
     setUser(data.user);
   };
 
   const register = async (name, email, password) => {
-    const { data } = await axios.post('http://localhost:5000/api/auth/register', { name, email, password });
+    const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/auth/register`, { name, email, password });
     localStorage.setItem('userInfo', JSON.stringify(data));
     setUser(data.user);
   };
